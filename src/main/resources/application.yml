@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: tms-swift-app
+
+  r2dbc:
+    url: r2dbc:h2:file:///./testdb
+    username: sa
+    password: ""
+
+  h2:
+    console:
+      enabled: true
+      path: h2-console
+
+  sql:
+      init:
+        mode: always
