@@ -20,11 +20,6 @@ public class RequestController {
         this.appService = appService;
     }
 
-//    @PostMapping("/create/user")
-//    private ResponseEntity<Mono<UserDto>> saveUser(@RequestBody User user) {
-//        return ResponseEntity.ok(appService.createUser(user));
-//    }
-
     @GetMapping("/users")
     private ResponseEntity<Flux<User>> getUsers() {
         return ResponseEntity.ok(appService.getAllUsers());

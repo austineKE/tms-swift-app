@@ -1,6 +1,5 @@
 package com.tms.app.service;
 
-import com.tms.app.dto.UserDto;
 import com.tms.app.model.Bid;
 import com.tms.app.model.Evaluation;
 import com.tms.app.model.Tender;
@@ -9,7 +8,6 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 public interface AppService {
-//    Mono<UserDto> createUser(User user);
 
     Flux<User> getAllUsers();
 

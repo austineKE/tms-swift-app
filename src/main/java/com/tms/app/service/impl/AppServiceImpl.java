@@ -11,13 +11,11 @@ import com.tms.app.repo.TenderRepo;
 import com.tms.app.repo.UserRepo;
 import com.tms.app.service.AppService;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Service
-//@EnableMethodSecurity
 public class AppServiceImpl implements AppService {
 
     private final UserRepo userRepo;
