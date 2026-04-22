@@ -25,6 +25,11 @@ public class RequestController {
         return ResponseEntity.ok(appService.getAllUsers());
     }
 
+    @GetMapping("/user/{username}")
+    private ResponseEntity<Mono<User>> getUserByUsername(@PathVariable String username) {
+        return ResponseEntity.ok(appService.getUserByUsername(username));
+    }
+
     @PostMapping("/create/tender")
     private ResponseEntity<Mono<Tender>> createTender(@RequestBody Tender tender) {
         return ResponseEntity.ok(appService.createTender(tender));

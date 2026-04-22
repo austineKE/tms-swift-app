@@ -2,6 +2,7 @@ package com.tms.app.service;
 
 import com.tms.app.config.GlobalConf;
 import com.tms.app.config.JwtUtil;
+import com.tms.app.dto.TokenRes;
 import com.tms.app.dto.UserDto;
 import com.tms.app.model.User;
 import com.tms.app.repo.UserRepo;
@@ -20,17 +21,22 @@ public class AuthService {
         this.userRepo = userRepo;
     }
 
-    public Mono<String> login(String username, String rawPassword) {
+    public Mono<TokenRes> login(String username, String rawPassword) {
 
         return userRepo.findByUsername(username)
                 .switchIfEmpty(Mono.error(new RuntimeException("User not found")))
-                .flatMap(user -> {
+                .filter(user -> globalConf.passwordEncoder()
+                        .matches(rawPassword, user.getPassword()))
+                .switchIfEmpty(Mono.error(new RuntimeException("Invalid credentials")))
+                .map(user -> {
 
-                    if (globalConf.passwordEncoder().matches(rawPassword, user.getPassword())) {
-                        return Mono.just(jwtUtil.generateToken(username, user.getRole(), user.getId()));
-                    }
+                    String token = jwtUtil.generateToken(
+                            user.getUsername(),
+                            user.getRole(),
+                            user.getId()
+                    );
 
-                    return Mono.just("Invalid credentials");
+                    return buildTokenResponse(token, user.getUsername());
                 });
     }
 
@@ -60,5 +66,18 @@ public class AuthService {
                                     );
                         })
                 );
+    }
+
+
+    private TokenRes buildTokenResponse(String token, String user) {
+
+        TokenRes res = new TokenRes();
+        res.setToken(token);
+        res.setUser(user);
+
+        // example: 1 hour expiry (adjust based on your JWT config)
+        res.setExpiresIn(String.valueOf(3600));
+
+        return res;
     }
 }

@@ -1,6 +1,7 @@
 package com.tms.app.controller;
 
 import com.tms.app.dto.AuthRequest;
+import com.tms.app.dto.TokenRes;
 import com.tms.app.dto.UserDto;
 import com.tms.app.model.User;
 import com.tms.app.service.AuthService;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/v1")
 public class AuthController {
 
     private final AuthService authService;
@@ -20,12 +21,12 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @PostMapping("/login")
-    public Mono<String> login(@RequestBody AuthRequest request) {
+    @PostMapping("/auth/login")
+    public Mono<TokenRes> login(@RequestBody AuthRequest request) {
         return authService.login(request.getUsername(), request.getPassword());
     }
 
-    @PostMapping("/register")
+    @PostMapping("/auth/register")
     public Mono<UserDto> registerUser(@RequestBody User user) {
         return authService.register(user);
     }

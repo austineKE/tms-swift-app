@@ -39,6 +39,12 @@ public class AppServiceImpl implements AppService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public Mono<User> getUserByUsername(String username) {
+        return userRepo.findByUsername(username);
+    }
+
+    @Override
     @PreAuthorize("hasRole('ADMIN')")
     public Mono<Tender> createTender(Tender tender) {
         return tenderRepo.save(tender);

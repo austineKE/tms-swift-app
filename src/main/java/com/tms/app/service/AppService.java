@@ -11,6 +11,8 @@ public interface AppService {
 
     Flux<User> getAllUsers();
 
+    Mono<User> getUserByUsername(String username);
+
     Mono<Tender> createTender(Tender tender);
 
     Flux<Tender> getAllTenders();
